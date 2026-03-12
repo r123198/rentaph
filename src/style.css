@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  /* Japandi Color Palette — contrast-optimized */
+  --color-japandi-bg: #F3F0E8;
+  --color-japandi-surface: #E6E2DA;
+  --color-japandi-accent: #C49A5C;
+  --color-japandi-primary: #4F5B48;
+  --color-japandi-text: #2E2E2E;
+  --color-japandi-muted: #6B6259;
+  --color-japandi-danger: #B0614E;
+
+  /* Solid badge/tint colors — avoids sub-pixel opacity artifacts */
+  --color-japandi-primary-tint: #E2E6E0;
+  --color-japandi-accent-tint: #F0E6D4;
+  --color-japandi-danger-tint: #F0DDD8;
+  --color-japandi-primary-badge: #D5DCD2;
+  --color-japandi-accent-badge: #E8D9C2;
+  --color-japandi-danger-badge: #E8CFC8;
+
+  /* Typography */
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* Base styles */
+body {
+  margin: 0;
+  background-color: var(--color-japandi-bg);
+  color: var(--color-japandi-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Minimum readable font sizes */
+svg {
+  shape-rendering: geometricPrecision;
+}
+
+/* Ensure full height for mobile */
+html, body, #app {
+  min-height: 100dvh;
+}
+
+/* Hide scrollbar for filter tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding for bottom nav */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Smooth rounded edges on all interactive elements */
+button, [role="button"], a, input, select {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Skeleton loading animation */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-japandi-surface) 25%,
+    #ede9e1 37%,
+    var(--color-japandi-surface) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Chart animations */
+@keyframes chart-bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes chart-donut-draw {
+  from { stroke-dashoffset: var(--circumference); }
+  to { stroke-dashoffset: var(--target-offset); }
+}
+
+@keyframes chart-fill-width {
+  from { width: 0%; }
+}
+
+.chart-bar-animated {
+  transform-origin: bottom;
+  animation: chart-bar-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chart-donut-animated {
+  animation: chart-donut-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.chart-fill-animated {
+  animation: chart-fill-width 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fade-in for content after loading */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-up 0.3s ease-out both;
+}
